@@ -1,0 +1,227 @@
+/* Stili Generali e Reset */
+:root {
+    /* Palette Grigio Freddo (Calma) */
+    --primary-color: #5c6f80;     /* Grigio Bluastro (Azione/Testo principale) */
+    --secondary-color: #9ab4c4;   /* Grigio Calmo (Accento/Bordi) */
+    /* Aumentata l'opacità dello sfondo base per migliorare il contrasto */
+    --card-background-base: rgba(255, 255, 255, 0.15); 
+    /* Scurito leggermente il testo scuro per contrasto */
+    --text-dark: #2c3a4e;         
+    --text-secondary: #8c9fae;    
+    --shadow-soft: rgba(0, 0, 0, 0.3); 
+    --shadow-lighter: rgba(0, 0, 0, 0.15);
+    --hover-background: rgba(255, 255, 255, 0.2); 
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    
+    background: url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Stili precedenti per h1 rimossi. Usiamo .title-card */
+h1 {
+    margin: 0;
+    padding: 0;
+}
+
+#app-container {
+    max-width: 900px; 
+    margin: 40px auto;
+    padding: 20px;
+    display: block; 
+    position: relative;
+    z-index: 10;
+}
+
+#coin-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ----------------------------------------------------- */
+/* NUOVO: Stile per il titolo (Glassmorphism) */
+/* ----------------------------------------------------- */
+.title-card {
+    background: var(--card-background-base); /* Sfondo semi-trasparente */
+    border-radius: 15px; 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px); 
+    box-shadow: 0 4px 20px var(--shadow-soft); 
+    border: 1px solid rgba(255, 255, 255, 0.4); 
+    
+    padding: 15px 25px; 
+    margin-bottom: 30px; 
+    text-align: center;
+    
+    color: var(--text-dark); 
+    font-weight: 400; 
+    font-size: 1.8em;
+    transition: all 0.3s ease;
+}
+
+.title-card:hover {
+    box-shadow: 0 6px 25px var(--shadow-soft);
+}
+
+
+/* ----------------------------------------------------- */
+/* Stili delle MINI-CARD / TENDINE (Glassmorphism) */
+/* ----------------------------------------------------- */
+
+.mini-card {
+    background: var(--card-background-base); 
+    border-radius: 15px; 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px); 
+    box-shadow: 0 4px 20px var(--shadow-soft); 
+    border: 1px solid rgba(255, 255, 255, 0.4); 
+    overflow: hidden; 
+    transition: all 0.3s ease;
+}
+
+.mini-card:hover {
+    box-shadow: 0 8px 30px var(--shadow-soft);
+    cursor: pointer;
+    background: var(--hover-background); 
+}
+
+.card-header {
+    background-color: rgba(255, 255, 255, 0.1); 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    user-select: none;
+    border-bottom: 1px solid transparent; 
+}
+
+.mini-card.active .card-header {
+    border-bottom: 1px solid rgba(224, 230, 236, 0.1);
+}
+
+.symbol-name {
+    display: flex; 
+    align-items: center;
+    flex-grow: 1;
+    font-size: 1.1em;
+}
+
+.coin-icon {
+    width: 28px; 
+    height: 28px;
+    border-radius: 50%;
+    margin-right: 12px;
+    object-fit: contain; 
+    flex-shrink: 0;      
+}
+
+/* ----------------------------------------------------- */
+/* COLORI SPECIFICI PER CRIPTOVALUTE */
+/* ----------------------------------------------------- */
+
+.symbol {
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+/* Bitcoin (Arancione) */
+.symbol-btc, .name-btc {
+    color: #f7931a; 
+}
+
+/* Ethereum (Blu) */
+.symbol-eth, .name-eth {
+    color: #2e6ff7; 
+}
+
+/* Solana (Fucsia) */
+.symbol-sol, .name-sol {
+    color: #bd1df7; 
+}
+
+/* ----------------------------------------------------- */
+
+.change {
+    width: 80px;
+    text-align: right;
+    margin-right: 10px;
+}
+
+.arrow {
+    transition: transform 0.3s ease;
+}
+
+.mini-card.active .arrow {
+    transform: rotate(180deg);
+}
+
+.card-details {
+    max-height: 0; 
+    transition: max-height 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    padding: 0 15px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.1); 
+}
+
+/* ----------------------------------------------------- */
+/* Stili per Grafico e Controlli */
+/* ----------------------------------------------------- */
+
+.timeset-controls {
+    padding: 15px 0 10px 0;
+    text-align: left;
+    border-bottom: 1px solid #e0e6ec;
+}
+
+.timeset-btn {
+    background-color: transparent;
+    border: 1px solid var(--secondary-color);
+    color: var(--text-dark);
+    padding: 6px 15px;
+    margin-right: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.timeset-btn:hover {
+    background-color: rgba(92, 111, 128, 0.1);
+}
+
+.timeset-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 5px rgba(92, 111, 128, 0.4);
+}
+
+.chart-area-small {
+    height: 150px; 
+    padding: 10px 0 15px 0;
+}
+
+.positive-change {
+    color: #2ecc71; /* Verde delicato */
+}
+
+.negative-change {
+    color: #e74c3c; /* Rosso discreto */
+}
+
+/* ----------------------------------------------------- */
+/* Placeholders/pulizia */
+/* ----------------------------------------------------- */
+#loading-overlay, .spinner, #controls-panel, #main-chart-container, .data-card h2, .data-card p, .card-label {
+    /* Stili non usati nel layout attuale */
+}
